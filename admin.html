@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | EventSphere</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.dashboard{
+    padding:50px 8%;
+}
+
+.dashboard h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#4f46e5;
+}
+
+.stats-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.dashboard-card{
+    background:white;
+    width:250px;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.dashboard-card h2{
+    color:#4f46e5;
+    margin-bottom:10px;
+}
+
+.table-container{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #ddd;
+}
+
+table th{
+    background:#4f46e5;
+    color:white;
+}
+
+.action-btn{
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+}
+
+.edit-btn{
+    background:#16a34a;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">EventSphere</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="dashboard">
+
+    <h1>Admin Dashboard</h1>
+
+    <div class="stats-container">
+
+        <div class="dashboard-card">
+            <h2>120</h2>
+            <p>Total Events</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>5400</h2>
+            <p>Total Registrations</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>3200</h2>
+            <p>Participants</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>50</h2>
+            <p>Organizers</p>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <h2 style="margin-bottom:20px;">
+            Manage Events
+        </h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Registrations</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>National Hackathon 2026</td>
+                    <td>15 July 2026</td>
+                    <td>Ahmedabad</td>
+                    <td>320</td>
+                    <td>
+                        <button class="action-btn edit-btn">
+                            Edit
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                                onclick="deleteRow(this)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Web Development Workshop</td>
+                    <td>20 July 2026</td>
+                    <td>Online</td>
+                    <td>180</td>
+                    <td>
+                        <button class="action-btn edit-btn">
+                            Edit
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                                onclick="deleteRow(this)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>AI & Future Tech Seminar</td>
+                    <td>28 July 2026</td>
+                    <td>Bengaluru</td>
+                    <td>270</td>
+                    <td>
+                        <button class="action-btn edit-btn">
+                            Edit
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                                onclick="deleteRow(this)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Cyber Security Bootcamp</td>
+                    <td>25 Aug 2026</td>
+                    <td>Pune</td>
+                    <td>210</td>
+                    <td>
+                        <button class="action-btn edit-btn">
+                            Edit
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                                onclick="deleteRow(this)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 EventSphere | Smart Event Registration Platform</p>
+</footer>
+
+<script>
+function deleteRow(button){
+    let row = button.parentElement.parentElement;
+    row.remove();
+}
+</script>
+
+</body>
+</html>
